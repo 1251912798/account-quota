@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "account-quota",
   "name": "账号额度",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "状态栏按三色显示代理网关当前账号的 5h / 7d / Fable 额度；面板里查看全部账号、切换主席位；越过阈值时推送到桌面与已配对手机。适用于 /api/user/me 同款接口的代理，配置主域名 + SK 即可。",
   "author": { "name": "1251912798", "url": "https://github.com/1251912798" },
   "repository": "https://github.com/1251912798/account-quota",
