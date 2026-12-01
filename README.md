@@ -19,7 +19,7 @@
 在 Orca 里打开 设置 → 插件 搜索「账号额度」安装，或用 CLI：
 
 ```sh
-orca plugin install 1251912798/account-quota
+orca plugin install ccmax-ai/quota-monitor
 ```
 
 插件需要你批准以下权限：运行自己的 worker 进程、读写自己的设置、加密保存 SK、发送通知。
@@ -34,7 +34,7 @@ orca plugin install 1251912798/account-quota
 
 ### 方式二：让 Agent 配置
 
-插件会监视 `~/.account-quota/import.json`。写入后 3 秒内被读取并**立即删除**，结果写在 `~/.account-quota/import.result.json`（不含 SK）。
+插件会监视 `~/.quota-monitor/import.json`。写入后 3 秒内被读取并**立即删除**，结果写在 `~/.quota-monitor/import.result.json`（不含 SK）。
 
 ```json
 { "baseUrl": "example.com", "sk": "sk-..." }
@@ -42,7 +42,7 @@ orca plugin install 1251912798/account-quota
 
 可以直接把下面这段提示词交给 Agent：
 
-> 用 Orca CLI 安装插件 `1251912798/account-quota`：运行 `orca plugin install 1251912798/account-quota --json`，若返回 approval_required，就用它给出的 `--approve` 命令批准。然后把 `{"baseUrl":"<主域名>","sk":"<SK>"}` 写入 `~/.account-quota/import.json`，等待 5–30 秒后读取 `~/.account-quota/import.result.json`：`ok` 为 true 表示配置成功并已拉到数据，否则把 `error` 告诉我。
+> 用 Orca CLI 安装插件 `ccmax-ai/quota-monitor`：运行 `orca plugin install ccmax-ai/quota-monitor --json`，若返回 approval_required，就用它给出的 `--approve` 命令批准。然后把 `{"baseUrl":"<主域名>","sk":"<SK>"}` 写入 `~/.quota-monitor/import.json`，等待 5–30 秒后读取 `~/.quota-monitor/import.result.json`：`ok` 为 true 表示配置成功并已拉到数据，否则把 `error` 告诉我。
 
 `baseUrl` 与 `sk` 必须同时给出，只给主域名会被拒绝（防止把已保存的 SK 引向别的地址）。
 

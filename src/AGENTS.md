@@ -10,7 +10,7 @@
 > http.ts: 基于 node:https 的 requestJson；⚠⚠ 不用全局 fetch，因 undici 连接超时固定 10 秒且含 DNS，本机 fake-ip DNS 未命中需 11 秒
 > open-panel.ts: 借 CLI `orca plugin open` 打开面板（插件 API 无此能力）；自身 key 由 `orca plugin list` 按 id 后缀查得并缓存（开发 local.*、上架后 <owner>.*）；⚠⚠ Orca ≤1.4.278 的 worker 环境缺 APPDATA，spawn 前必须补回
 > logs.ts: 最近请求与 Token 计数的领域纯函数：formatTokens（K/M/B/T）、modelOf（claude-opus-5-5→Opus 5.5）、effortOf（低/中/高/极高，未知原样显示）、logTime、toLogs（倒序、最多 100 条）
-> import.ts: Agent 导入协议纯函数；固定路径 ~/.account-quota/import.json 与回执 import.result.json；⚠⚠ 必须同时给 baseUrl 与 sk，否则可借已存 SK 把请求引向任意地址；容忍 BOM
+> import.ts: Agent 导入协议纯函数；固定路径 ~/.quota-monitor/import.json 与回执 import.result.json；⚠⚠ 必须同时给 baseUrl 与 sk，否则可借已存 SK 把请求引向任意地址；容忍 BOM
 > config.ts: normalizeBaseUrl 纯函数，把用户输入规范化为源站；⚠⚠ 只收 https（localhost 例外），因 SK 随 Bearer 头发出
 > node-shim.d.ts: node:os、node:path、node:https、node:child_process 与 process 的最小类型垫片，因 Orca 类型不含 @types/node
 > quota.test.ts: 守护响应归一、档位识别、三色阈值、重置时间格式、状态栏拆项与长度上限、排序、提醒布防、未配置态、主域名规范化、Agent 导入文件、自身插件 key、CLI 路径与环境、日志行与 Token 单位

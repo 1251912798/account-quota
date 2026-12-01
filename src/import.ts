@@ -11,7 +11,7 @@ import { normalizeBaseUrl } from './config'
 // 也没有 settings/command 子命令），SK 所在的加密 secrets 更只有插件自己能写。
 // 所以由插件约定一个固定路径，Agent 写文件、worker 读取后入库并立即删除。
 export function importPaths(home: string): { dir: string; file: string; result: string } {
-  const dir = join(home, '.account-quota')
+  const dir = join(home, '.quota-monitor')
   return { dir, file: join(dir, 'import.json'), result: join(dir, 'import.result.json') }
 }
 

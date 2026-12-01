@@ -223,14 +223,14 @@ test('导入文件：主域名与 SK 必须同时给出，主域名按同一规�
 
 test('自身插件 key：按 id 后缀匹配，优先正在运行的那份', () => {
   const list = (plugins: unknown[]) => ({ ok: true, result: { plugins } })
-  assert.equal(pickOwnKey(list([{ pluginKey: 'local.account-quota', status: 'running' }]), 'account-quota'), 'local.account-quota')
+  assert.equal(pickOwnKey(list([{ pluginKey: 'local.quota-monitor', status: 'running' }]), 'quota-monitor'), 'local.quota-monitor')
   assert.equal(
-    pickOwnKey(list([{ pluginKey: 'local.account-quota', status: 'idle' }, { pluginKey: 'acme.account-quota', status: 'running' }]), 'account-quota'),
-    'acme.account-quota'
+    pickOwnKey(list([{ pluginKey: 'local.quota-monitor', status: 'idle' }, { pluginKey: 'acme.quota-monitor', status: 'running' }]), 'quota-monitor'),
+    'acme.quota-monitor'
   )
   // 不能把 id 相似的别人插件当成自己
-  assert.equal(pickOwnKey(list([{ pluginKey: 'acme.my-account-quota', status: 'running' }]), 'account-quota'), null)
-  assert.equal(pickOwnKey(null, 'account-quota'), null)
+  assert.equal(pickOwnKey(list([{ pluginKey: 'acme.my-quota-monitor', status: 'running' }]), 'quota-monitor'), null)
+  assert.equal(pickOwnKey(null, 'quota-monitor'), null)
 })
 
 test('Token 用英文单位 K / M / B / T，保留 3–4 位有效数字', () => {

@@ -12,7 +12,7 @@ import { sortAccounts, WINDOW_KEYS, type AccountView, type Snapshot, type Tier, 
 
 // probe 实测 6–30 秒，再加上 worker 内 60 秒超时，给面板请求留足余量（Orca 上限 120 秒）
 const SLOW_REQUEST_MS = 110_000
-const ACC_HEIGHT_KEY = 'account-quota.accHeight'
+const ACC_HEIGHT_KEY = 'quota-monitor.accHeight'
 // 拖动分区的边界：账号区与日志区各至少留约两行
 const MIN_ACC_PX = 110
 const MIN_LOGS_PX = 120

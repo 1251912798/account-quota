@@ -9,7 +9,7 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 
 // 与 orca-plugin.json 的 id 一致；完整 key 是 <publisher>.<id>
-const PLUGIN_ID = 'account-quota'
+const PLUGIN_ID = 'quota-monitor'
 const PANEL_ID = 'accounts'
 
 // ⚠⚠ Orca 插件 API 没有「打开面板」能力（host 方法里无此项，commands.run 只能切换整个右侧栏），
