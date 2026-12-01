@@ -1,0 +1,69 @@
+{
+  "manifestVersion": 2,
+  "id": "account-quota",
+  "name": "账号额度",
+  "version": "0.3.0",
+  "description": "状态栏按三色显示代理网关当前账号的 5h / 7d / Fable 额度；面板里查看全部账号、切换主席位；越过阈值时推送到桌面与已配对手机。适用于 /api/user/me 同款接口的代理，配置主域名 + SK 即可。",
+  "author": { "name": "1251912798", "url": "https://github.com/1251912798" },
+  "repository": "https://github.com/1251912798/account-quota",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "settings:own" },
+    { "kind": "secrets:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "accounts",
+        "title": "账号额度",
+        "icon": {
+          "path": "M12 10.6L12 2M12.72 10.8L16.24 4.94M13.2 11.28L20.23 7.05M13.4 12L20.53 12M13.22 12.68L20.91 16.94M12.74 13.19L16.41 19.06M11.98 13.4L11.83 21.5M11.28 13.2L7.51 19.48M10.8 12.72L3.52 17.1M10.6 12L3.87 12M10.8 11.28L3.68 7M11.28 10.8L7.56 4.61",
+          "mode": "stroke"
+        },
+        "entry": "src/panel-view.ts",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      { "id": "quota.refresh", "title": "账号额度：刷新并查看全部账号" }
+    ],
+    "statusBarItems": [
+      { "id": "w5h", "text": "", "tooltip": "5h 窗口" },
+      { "id": "w7d", "text": "", "tooltip": "7d 窗口" },
+      { "id": "fable", "text": "", "tooltip": "Fable 7d 窗口" },
+      { "id": "tier", "text": "额度 …", "icon": "gauge", "tooltip": "正在读取额度…", "command": "quota.refresh" }
+    ],
+    "settings": [
+      {
+        "key": "baseUrl",
+        "title": "代理主域名",
+        "description": "例如 example.com。建议在「账号额度」面板里配置：SK 只能在面板里填，会加密保存。",
+        "type": "string",
+        "default": "",
+        "placeholder": "example.com"
+      },
+      {
+        "key": "intervalSeconds",
+        "title": "轮询间隔（秒）",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 3600
+      },
+      {
+        "key": "notify",
+        "title": "额度提醒（桌面 + 已配对手机）",
+        "description": "当前账号任一窗口升到 80% 以上时提醒一次，回落到 50% 以下（通常是窗口重置）时再提醒一次。",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+}
